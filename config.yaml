@@ -1,0 +1,31 @@
+# TWAMP / TWAMP Light Automated Conformance Test Configuration
+
+target:
+  ip: "127.0.0.1"
+  ip_version: "auto"          # auto | ipv4 | ipv6
+  control_port: 862           # Standard TWAMP-Control TCP port (RFC 5357)
+  test_port: 0                # 0 = negotiated via Accept-Session
+  light_port: 862             # TWAMP Light UDP reflector port
+  local_ip: ""                # Empty = auto-select
+  local_port: 0               # 0 = ephemeral port
+
+network:
+  iface: "eth0"               # Capture interface for tcpdump
+  timeout_ms: 3000            # Default socket / step timeout (ms)
+  connect_timeout_ms: 3000    # TCP control connect timeout (ms)
+  enable_scapy: true          # Use Scapy when DSCP/ECN/TTL/TClass/frag set
+
+capture:
+  enabled: true
+  tcpdump_bin: "tcpdump"
+  stop_timeout_sec: 2.0
+
+paths:
+  cases_dir: "backend/cases"
+  reports_dir: "backend/reports"
+  db_path: "backend/reports/twamp_autotest.db"
+  frontend_dist: "frontend/dist"
+
+server:
+  host: "0.0.0.0"
+  port: 8000

@@ -1,0 +1,22 @@
+case_id: "CTRL_003"
+suite: "rfc5357_control"
+rfc_ref: "RFC 5357 Section 3.5"
+level: "MUST"
+protocol: "twamp"
+ip_version: "auto"
+title: "Request-TW-Session 的 MBZ 填非 0 值并观测基站响应"
+capture_pcap: true
+steps:
+  - action: "connect_control"
+  - action: "recv_greeting"
+  - action: "send_setup_response"
+    override:
+      mode: 1
+  - action: "recv_server_start"
+  - action: "send_request_tw_session"
+    override:
+      mbz: "deadbeef01020304"
+  - action: "recv_accept_session"
+expect:
+  last_action_in: ["responded", "tcp_fin", "tcp_rst"]
+  timeout_ms: 3000

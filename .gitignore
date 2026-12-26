@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime reports, database & captures
+backend/reports/*.db
+backend/reports/*.db-journal
+backend/reports/*.db-wal
+backend/reports/*.db-shm
+backend/reports/*.json
+backend/reports/*.pcap
+backend/reports/*.pcapng
+
+# Offline packaging artifacts
+deploy/wheels/
+deploy/*.tar.gz
+*.tar.gz
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

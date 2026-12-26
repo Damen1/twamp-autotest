@@ -1,0 +1,34 @@
+case_id: "TEST_003"
+suite: "rfc5357_test"
+rfc_ref: "RFC 5357 Section 4.1.2"
+level: "MUST"
+protocol: "twamp"
+ip_version: "auto"
+title: "变长 Padding (0B / 64B / 1400B) 及边界长度反射测试"
+capture_pcap: true
+steps:
+  - action: "connect_control"
+  - action: "recv_greeting"
+  - action: "send_setup_response"
+    override:
+      mode: 1
+  - action: "recv_server_start"
+  - action: "send_request_tw_session"
+  - action: "recv_accept_session"
+  - action: "send_start_sessions"
+  - action: "recv_start_ack"
+  - action: "send_test_packets"
+    packets:
+      - seq_num: 0
+        padding_length: 0
+      - seq_num: 1
+        padding_length: 64
+      - seq_num: 2
+        padding_length: 1400
+  - action: "send_stop_sessions"
+expect:
+  min_received: 3
+  max_loss_rate_pct: 0
+  fields_match: true
+  mbz_zero: true
+  timeout_ms: 3000

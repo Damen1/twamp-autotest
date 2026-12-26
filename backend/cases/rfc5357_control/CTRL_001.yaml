@@ -1,0 +1,17 @@
+case_id: "CTRL_001"
+suite: "rfc5357_control"
+rfc_ref: "RFC 5357 Section 3.1"
+level: "MUST"
+protocol: "twamp"
+ip_version: "auto"
+title: "校验 Server Greeting 长度(64B)、MBZ 全 0 与 Unauthenticated(0x01) 模式位"
+capture_pcap: true
+steps:
+  - action: "connect_control"
+  - action: "recv_greeting"
+expect:
+  last_action_in: ["responded"]
+  greeting_length: 64
+  greeting_mbz_zero: true
+  greeting_supports_unauth: true
+  timeout_ms: 3000

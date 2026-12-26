@@ -1,0 +1,21 @@
+case_id: "LIGHT_001"
+suite: "twamp_light"
+rfc_ref: "RFC 5357 Appendix I"
+level: "MUST"
+protocol: "twamp_light"
+ip_version: "auto"
+title: "TWAMP Light 模式直接发 UDP Test 报文并验证反射响应与 TTL 字段"
+capture_pcap: true
+steps:
+  - action: "send_test_packets"
+    count: 5
+    padding_length: 64
+    ttl: 64
+    interval_ms: 20
+expect:
+  min_received: 5
+  max_loss_rate_pct: 0
+  fields_match: true
+  mbz_zero: true
+  sender_ttl_present: true
+  timeout_ms: 3000

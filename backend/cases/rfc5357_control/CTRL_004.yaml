@@ -1,0 +1,25 @@
+case_id: "CTRL_004"
+suite: "rfc5357_control"
+rfc_ref: "RFC 5357 Section 3"
+level: "MUST"
+protocol: "twamp"
+ip_version: "auto"
+title: "完整 Unauthenticated 握手 (Greeting -> Setup -> Request -> Start -> Stop)"
+capture_pcap: true
+steps:
+  - action: "connect_control"
+  - action: "recv_greeting"
+  - action: "send_setup_response"
+    override:
+      mode: 1
+  - action: "recv_server_start"
+  - action: "send_request_tw_session"
+  - action: "recv_accept_session"
+  - action: "send_start_sessions"
+  - action: "recv_start_ack"
+  - action: "send_stop_sessions"
+  - action: "close_control"
+expect:
+  last_action_in: ["responded"]
+  accept_equal: 0
+  timeout_ms: 3000

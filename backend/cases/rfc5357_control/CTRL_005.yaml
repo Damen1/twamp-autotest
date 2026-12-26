@@ -1,0 +1,23 @@
+case_id: "CTRL_005"
+suite: "rfc5357_control"
+rfc_ref: "RFC 5357 Section 3.8"
+level: "SHOULD"
+protocol: "twamp"
+ip_version: "auto"
+title: "未发 Start-Sessions 直接发 Stop-Sessions，断言基站不崩溃且后续新会话仍可建立"
+capture_pcap: true
+steps:
+  - action: "connect_control"
+  - action: "recv_greeting"
+  - action: "send_setup_response"
+    override:
+      mode: 1
+  - action: "recv_server_start"
+  - action: "send_request_tw_session"
+  - action: "recv_accept_session"
+  - action: "send_stop_sessions"
+  - action: "close_control"
+  - action: "verify_reconnect"
+expect:
+  reconnect_ok: true
+  timeout_ms: 3000

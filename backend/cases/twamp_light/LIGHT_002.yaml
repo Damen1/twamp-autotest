@@ -1,0 +1,29 @@
+case_id: "LIGHT_002"
+suite: "twamp_light"
+rfc_ref: "RFC 5357 Appendix I / Section 4.2.1"
+level: "SHOULD"
+protocol: "twamp_light"
+ip_version: "auto"
+title: "TWAMP Light 连续发送乱序和重复 Seq 报文，验证反射端 seq_num 递增"
+capture_pcap: true
+steps:
+  - action: "send_test_packets"
+    packets:
+      - seq_num: 10
+        padding_length: 64
+      - seq_num: 5
+        padding_length: 64
+      - seq_num: 5
+        padding_length: 64
+      - seq_num: 12
+        padding_length: 64
+      - seq_num: 1
+        padding_length: 64
+    interval_ms: 20
+expect:
+  min_received: 5
+  max_loss_rate_pct: 0
+  fields_match: true
+  mbz_zero: true
+  reflector_seq_monotonic: true
+  timeout_ms: 3000
